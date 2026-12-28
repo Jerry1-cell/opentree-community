@@ -1,0 +1,33 @@
+name: Propose a task
+description: Describe one change another volunteer can make and verify.
+labels: ["needs review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search open and closed issues](https://github.com/Jerry1-cell/opentree-community/issues?q=is%3Aissue) first. If the task exists, add new details there.
+
+        Your proposal appears in [all issues](https://github.com/Jerry1-cell/opentree-community/issues) under **needs review**. A maintainer can mark it **good first issue** if it suits a new contributor.
+
+        This issue will be public. [Report security or privacy concerns privately](https://github.com/Jerry1-cell/opentree-community/blob/main/SECURITY.md).
+  - type: textarea
+    id: scope
+    attributes:
+      label: What should a volunteer change?
+      description: Name the page, guide, tool or file. Describe one change, who it helps and any limits. Include relevant public links.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How can a reviewer verify the result?
+      description: Give the steps to follow and the observable result that would complete the task.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public issue
+      options:
+        - label: I left out personal records, details about living people, family files, private links, logs and credentials.
+          required: true

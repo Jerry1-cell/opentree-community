@@ -1,9 +1,11 @@
 # Your first contribution
 
+[Propose a task](https://github.com/Jerry1-cell/opentree-community/issues/new?template=task.yml) for another volunteer by describing one change and how to verify it. Search [all issues](https://github.com/Jerry1-cell/opentree-community/issues?q=is%3Aissue) first, including closed ones. New proposals start with **needs review**. Look for **help wanted** to find ready tasks or **good first issue** for self-contained work.
+
 1. [Browse open, unassigned tasks](https://github.com/Jerry1-cell/opentree-community/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+-label%3A%22in+progress%22). Check comments and linked pull requests for existing work. Comment with your plan and wait for a maintainer to confirm. If you only want to report a problem, [choose a form](https://github.com/Jerry1-cell/opentree-community/issues/new/choose).
 2. Fork this repository and create a branch from its current main. For a guide, you can use the GitHub file editor in your fork. No build tools or account on OpenTree are required.
 3. Make one change. For an archive guide, follow [the guide format](guides/README.md). For documentation or a manual test, use [docs](docs/README.md). The contributor page lives in [site](site/). The same files are reviewed for use on OpenTree.
-4. Preview and check your work. Open a pull request against main with the issue link, the reason for the change, exact checks, results and any limits. If you only used the web editor, say so and inspect the automated checks. Reply to review comments in the same pull request.
+4. Preview and check your work. Open a pull request against main with the issue link, the reason for the change, exact checks, results and any limits. If the change completes the task, include `Closes #123` in the description with the actual issue number so GitHub closes it on merge. If you only used the web editor, say so and inspect the automated checks. Reply to review comments in the same pull request.
 
 ## Run the page
 

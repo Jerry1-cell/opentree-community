@@ -108,8 +108,24 @@ class Community(unittest.TestCase):
                 forms.add(template)
             elif u.path.startswith(REPO + "/blob/main/"):
                 self.assertTrue((ROOT / u.path.split("/blob/main/")[1]).is_file())
-        self.assertEqual(forms, {"archive.yml", "bug.yml", "idea.yml"})
+        self.assertEqual(forms, {"archive.yml", "bug.yml", "idea.yml", "task.yml"})
         self.assertEqual(labels, LABELS)
+
+    def test_task_proposals(self):
+        issues = "https://github.com" + REPO + "/issues"
+        form = issues + "/new?template=task.yml"
+        # New proposals must be discoverable before first-issue triage.
+        self.assertIn(issues, self.page.values("href"))
+        self.assertIn(form, self.page.values("href"))
+        for name in ("README.md", "CONTRIBUTING.md"):
+            self.assertIn(f"]({form})", (ROOT / name).read_text(encoding="utf-8"))
+        template = (ROOT / ".github/ISSUE_TEMPLATE/task.yml").read_text(encoding="utf-8")
+        self.assertIn('labels: ["needs review"]', template.splitlines())
+        self.assertIn("https://github.com" + REPO + "/blob/main/SECURITY.md", template)
+        for field in ("scope", "outcome", "privacy"):
+            section = template.split(f"    id: {field}\n", 1)
+            self.assertEqual(len(section), 2, field)
+            self.assertIn("required: true", section[1].split("\n  - type:", 1)[0], field)
 
     def test_supervised_brief(self):
         brief = (SITE / "develop.txt").read_text(encoding="utf-8")
