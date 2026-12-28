@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security or privacy concerns
+    url: https://github.com/Jerry1-cell/opentree-community/blob/main/SECURITY.md
+    about: Read how to report privately without exposing personal information.
+  - name: Family history research
+    url: https://opentree.earth/contribute.html
+    about: Use OpenTree to share public historical evidence and work on research questions.

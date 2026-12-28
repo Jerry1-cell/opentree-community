@@ -1,0 +1,40 @@
+name: Report a problem
+description: Describe a public page or contributor tool that did not work as expected.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. If you saw private material or suspect a security issue, stop here and email support@opentree.earth without including the sensitive material.
+  - type: input
+    id: location
+    attributes:
+      label: Page or tool
+      description: Give the public page name or repository file path. Leave out private URLs and query strings.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a public page or a clean checkout. Describe each step without sharing family data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: What did you expect to happen? What happened instead?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device or tool version
+      description: Include assistive technology if relevant. Skip device identifiers.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I left out private data, details about living people, family files and credentials.
+          required: true
