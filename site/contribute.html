@@ -39,8 +39,12 @@
       <section class="tasks" aria-labelledby="tasks">
         <div class="line">
           <h2 id="tasks" tabindex="-1">Find a task</h2>
-          <a href="https://github.com/Jerry1-cell/opentree-community/issues">All GitHub issues <span aria-hidden="true">↗</span></a>
+          <div class="actions">
+            <a class="primary" href="https://github.com/Jerry1-cell/opentree-community/issues/new?template=task.yml">Propose a task <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Jerry1-cell/opentree-community/issues">All GitHub issues <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
+        <p class="hint">Any volunteer with a GitHub account can propose a public task. Leave out private details. Find new proposals in All GitHub issues. Maintainers can add the “good first issue” label after review.</p>
         <div class="filters" role="group" aria-label="Filter tasks by interest" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All tasks</button>
           <button type="button" data-filter="research" aria-pressed="false">Research</button>
@@ -50,7 +54,7 @@
           <button type="button" data-filter="writing" aria-pressed="false">Writing &amp; translation</button>
         </div>
         <p id="count" class="sr" role="status"></p>
-        <p class="hint">For GitHub tasks, check the comments and ask to take an issue. Research tasks open directly on OpenTree.</p>
+        <p class="hint">To claim an unassigned GitHub task, check the comments and linked pull requests, then comment with your plan and wait for a maintainer to confirm. Research tasks open directly on OpenTree.</p>
         <ul class="work">
         <li data-area="research">
           <div class="category">Research</div>
