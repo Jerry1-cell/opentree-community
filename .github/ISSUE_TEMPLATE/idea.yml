@@ -1,0 +1,35 @@
+name: Propose an improvement
+description: Suggest a change to the contributor site, documentation or research workflow.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. If one covers your idea, add any new context there. Use public examples only.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard to do today?
+      description: Describe who needs help, what they are trying to do and where they get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Smallest useful change
+      description: Which page, tool or guide would you change? How would it help?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How could a reviewer test it?
+      description: Describe a specific action and the result that would show the problem is solved.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I left out private data, details about living people, family files and credentials.
+          required: true

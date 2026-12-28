@@ -1,0 +1,42 @@
+name: Suggest or correct an archive
+description: Propose a public archive guide or flag a problem with an existing listing.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [archive directory](https://opentree.earth/archives) first. Describe the institution or collection. Keep personal records, images and accounts out of the issue.
+  - type: input
+    id: archive
+    attributes:
+      label: Archive name and region
+      description: Use the institution’s own spelling and include the country.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official public catalogue or institution URL
+      description: Use a stable public link without a session token or personal search.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change and evidence
+      description: Identify the listing or guide, what to add or correct and where a reviewer can verify it. Include record types and dates if known.
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Access and reuse conditions
+      description: Link to official terms if available. Note any registration, fee or reading room requirements. Say what is still unknown.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I left out private data, details about living people, family files and credentials.
+          required: true

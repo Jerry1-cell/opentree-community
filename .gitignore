@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.ged
+*.gedcom
+*.gedzip
+*.db
+*.sqlite*
+*.log
+*.key
+*.pem
+*.zip
+.venv/
+node_modules/
+.DS_Store
