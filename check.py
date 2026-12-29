@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from preview import Hub, SITE, TYPES, ThreadingHTTPServer
 
 REPO = "/Jerry1-cell/opentree-community"
-LABELS = {"accessibility", "archives", "code", "design", "documentation",
+LABELS = {"accessibility", "archives", "code", "design", "documentation", "help wanted",
           "good first issue", "localization", "testing"}
 
 
@@ -98,7 +98,8 @@ class Community(unittest.TestCase):
             params = parse_qs(u.query)
             if u.path == REPO + "/issues" and "q" in params:
                 query, = params["q"]
-                for part in ("is:open", "is:issue", "no:assignee", '-label:"in progress"'):
+                for part in ("is:open", "is:issue", "no:assignee", '-label:"in progress"',
+                             'label:"help wanted"', '-label:"needs review"'):
                     self.assertIn(part, query)
                 labels.update(re.findall(r'(?<!-)label:"([^"]+)"', query))
             elif u.path == REPO + "/issues/new":
@@ -171,6 +172,25 @@ class Community(unittest.TestCase):
 
     def test_javascript(self):
         subprocess.run(["node", "--check", str(SITE / "contributor-hub.js")], check=True)
+
+    def test_chronology(self):
+        subprocess.run(["node", "--test", "tree/chronology.test.js"], cwd=ROOT, check=True)
+
+    def test_claims(self):
+        subprocess.run([sys.executable, "-I", "-B", ".github/test_claims.py"],
+                       cwd=ROOT, check=True)
+
+    def test_self_service(self):
+        for path in ("README.md", "CONTRIBUTING.md", "docs/review.md",
+                     "site/contribute.html", "site/develop.txt"):
+            source = (ROOT / path).read_text(encoding="utf-8")
+            for text in ("/claim", "/release", "help wanted", "needs review", "in progress"):
+                self.assertIn(text, source.lower(), path)
+            self.assertNotIn("wait for a maintainer", source.lower(), path)
+        for page in ("tree/README.md", "docs/join.md"):
+            self.assertIn("https://github.com" + REPO + "/blob/main/" + page,
+                          self.page.values("href"))
+            self.assertIn(f"]({page})", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_preview(self):
         opener = build_opener(ProxyHandler({}))

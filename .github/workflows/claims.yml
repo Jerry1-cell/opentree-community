@@ -1,0 +1,31 @@
+name: Issue claims
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  claim:
+    if: >-
+      github.repository == 'Jerry1-cell/opentree-community' &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.type == 'User' &&
+      (startsWith(github.event.comment.body, '/claim') ||
+       startsWith(github.event.comment.body, '/release'))
+    concurrency:
+      group: issue-claim-${{ github.event.issue.number }}
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the issue and handle the request
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -B .github/claims.py

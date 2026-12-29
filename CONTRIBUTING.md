@@ -2,14 +2,24 @@
 
 [Propose a task](https://github.com/Jerry1-cell/opentree-community/issues/new?template=task.yml) for another volunteer by describing one change and how to verify it. Search [all issues](https://github.com/Jerry1-cell/opentree-community/issues?q=is%3Aissue) first, including closed ones. New proposals start with **needs review**. Look for **help wanted** to find ready tasks or **good first issue** for self-contained work.
 
-1. [Browse open, unassigned tasks](https://github.com/Jerry1-cell/opentree-community/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+-label%3A%22in+progress%22). Check comments and linked pull requests for existing work. Comment with your plan and wait for a maintainer to confirm. If you only want to report a problem, [choose a form](https://github.com/Jerry1-cell/opentree-community/issues/new/choose).
+## Claim a task
+
+1. [Browse open, unassigned tasks](https://github.com/Jerry1-cell/opentree-community/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee+label%3A%22help+wanted%22+-label%3A%22needs+review%22+-label%3A%22in+progress%22). Only claim open, unassigned **help wanted** issues without **needs review** or **in progress**. Check comments and linked pull requests for existing work. Put `/claim` alone on the first line of a new comment and a short plan (1–1000 characters) below it.
+
+   ```text
+   /claim
+   I’ll check keyboard navigation through the task filters and document any lost focus.
+   ```
+
+   The first valid claim wins. If yours is first, start immediately. Automation adds **in progress**, but comments decide if labels lag. Submit commands in new comments. Edits do not trigger the bot. To hand work back, the original claimant posts `/release` alone in a new comment. Share any handoff notes separately.
+
 2. Fork this repository and create a branch from its current main. For a guide, you can use the GitHub file editor in your fork. No build tools or account on OpenTree are required.
-3. Make one change. For an archive guide, follow [the guide format](guides/README.md). For documentation or a manual test, use [docs](docs/README.md). The contributor page lives in [site](site/). The same files are reviewed for use on OpenTree.
+3. Make one change. For the MIT-licensed tree chronology code, see [module and tests](tree/README.md). For an archive guide, follow [the guide format](guides/README.md). For documentation or a manual test, use [docs](docs/README.md). The contributor page lives in [site](site/). The same files are reviewed for use on OpenTree.
 4. Preview and check your work. Open a pull request against main with the issue link, the reason for the change, exact checks, results and any limits. If the change completes the task, include `Closes #123` in the description with the actual issue number so GitHub closes it on merge. If you only used the web editor, say so and inspect the automated checks. Reply to review comments in the same pull request.
 
 ## Run the page
 
-Use Python 3.11+ and Node.js 22+ for local checks. There are no package installs or API keys. Run these commands from the repository root in a checkout you trust.
+Use Python 3.11+ and Node.js 22.7+ for local checks. There are no package installs or API keys. Run these commands from the repository root in a checkout you trust.
 
 ```sh
 python check.py
@@ -29,6 +39,8 @@ For a page change, try 320px and a desktop width, zoomed text, light and dark th
 
 ## Review
 
-A maintainer checks the scope, accessibility, references, privacy, rights and test results before accepting work. Maintainers mark confirmed work with an assignment or the **in progress** label. If you need to step away, tell us in the issue so someone can continue. Reviewed guides and docs are available here once merged. Changes to the hosted site go through a separate release review. A merge does not grant access to hosting or family data.
+A maintainer checks the scope, accessibility, references, privacy, rights and test results before accepting work. Reviewed guides and docs are available here once merged. Changes to the hosted site go through a separate release review. A merge does not grant access to hosting or family data.
+
+Interested in ongoing responsibility? [Join as a founding volunteer](docs/join.md).
 
 See the [code of conduct](CODE_OF_CONDUCT.md) and [review process](docs/review.md).
